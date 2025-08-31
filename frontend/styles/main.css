@@ -100,6 +100,71 @@ body {
     color: #1a1a1a;
 }
 
+.language-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.language-select {
+    font-family: inherit;
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #1a1a1a;
+    transition: border-color 0.2s ease;
+}
+
+.language-select:hover {
+    border-color: #1a1a1a;
+}
+
+.language-list {
+    position: absolute;
+    top: 100%;
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    list-style: none;
+    padding: 4px;
+    margin-top: 4px;
+    z-index: 10;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+
+    opacity: 0;
+    transform: translateY(-10px);
+    visibility: hidden;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.language-list.visible {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+}
+
+.language-list li {
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+}
+
+.language-list li:hover {
+    background: #f3f4f6;
+}
+
+.lucide-chevron-left-icon {
+    transition: transform 0.2s ease;
+}
+
 .conversation-actions {
     display: flex;
     justify-content: space-between;

@@ -27,7 +27,26 @@
                 <!-- Chat Column -->
                 <section class="chat-section">
                     <div class="section-header">
-                        <h2>Conversation</h2>
+                        <div class="conversation-settings">
+                            <h2>Conversation</h2>
+                            <div class="language-dropdown" id="languageDropdown">
+                                <button class="language-select" id="languageSelect">
+                                    <span id="selectedLanguage">Spanish</span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                         viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                         stroke-linecap="round" stroke-linejoin="round"
+                                         class="lucide lucide-chevron-left-icon lucide-chevron-left">
+                                        <path d="m15 18-6-6 6-6"/>
+                                    </svg>
+                                </button>
+                                <ul class="language-list hidden" id="languageList">
+                                    <li data-lang="Spanish">Spanish</li>
+                                    <li data-lang="French">French</li>
+                                    <li data-lang="German">German</li>
+                                    <li data-lang="Italian">Italian</li>
+                                </ul>
+                            </div>
+                        </div>
                         <div class="conversation-actions">
                             <button class="reset-button" id="resetButton">
                                 <svg class="reset-arrow" id="resetArrow" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">

@@ -16,6 +16,10 @@ class App {
         this.modal = document.getElementById('confirmationModal');
         this.confirmResetBtn = document.getElementById('confirm-reset');
         this.declineResetBtn = document.getElementById('decline-reset');
+        this.languageDropdown = document.getElementById('languageDropdown');
+        this.languageSelect = document.getElementById('languageSelect');
+        this.languageList = document.getElementById('languageList');
+        this.selectedLanguage = document.getElementById('selectedLanguage');
         this.userId = this.getOrCreateUserId();
         this.flashcardUI.onCardClick = (card) => {
             this.wsClient.send({ type: 'flashcard_clicked', card });
@@ -89,7 +93,7 @@ class App {
         micButton.addEventListener('click', (e) => {
             e.preventDefault();
             this.toggleStreaming();
-        });
+        })
 
         resetButton.addEventListener('click', (e) => {
             e.preventDefault();
@@ -99,6 +103,30 @@ class App {
         resetArrow.addEventListener('animationend', (e) => {
             e.preventDefault();
             resetArrow.classList.remove('resetting');
+        })
+
+        this.languageSelect.addEventListener('click', (e) => {
+            e.stopPropagation()
+            this.languageList.classList.toggle('visible');
+            document.querySelector('.lucide-chevron-left-icon').style.transform =
+                this.languageList.classList.contains('visible') ? 'rotate(-90deg)' : 'rotate(0deg)';
+        })
+
+        this.languageList.addEventListener('click', (e) => {
+            if (e.target.tagName === "LI") {
+                const lang = e.target.dataset.lang;
+                this.selectedLanguage.textContent = lang;
+                this.languageList.classList.remove('visible');
+                document.querySelector('.lucide-chevron-left-icon').style.transform = 'rotate(0deg)';
+                // TODO: Add language change function
+            }
+        })
+
+        window.addEventListener('click', () => {
+            if (!this.languageList.classList.contains('visible')) {
+                this.languageList.classList.remove('visible');
+                document.querySelector('.lucide-chevron-left-icon').style.transform = 'rotate(0deg)';
+            }
         })
 
         this.confirmResetBtn.addEventListener('click', (e) => {
